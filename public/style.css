@@ -1,0 +1,297 @@
+/* public/style.css */
+
+/* --- FONT DAN BODY DASAR --- */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+
+body {
+    /* Menggunakan font yang ceria dan tebal */
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(135deg, #f06d8c 0%, #f7a8b8 100%); /* Gradien Pink-Oranye */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px; /* Sudut lebih melingkar */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Shadow yang lebih dalam */
+    width: 90%;
+    max-width: 1100px; /* Lebih lebar untuk area game */
+    border: 5px solid #ffcc00; /* Border kuning cerah */
+}
+
+/* --- JUDUL DAN TULISAN --- */
+h2 {
+    color: #f06d8c;
+    text-shadow: 2px 2px 0 #ffe066; /* Efek shadow cerah */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+h3, h4 {
+    color: #4CAF50;
+    border-bottom: 2px dashed #eee;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+/* --- AREA SELEKSI ROOM --- */
+#room-selection {
+    text-align: center;
+}
+
+#player-name, #join-room-code {
+    padding: 12px;
+    margin: 10px;
+    border: 3px solid #ff9900;
+    border-radius: 10px;
+    width: 250px;
+    font-size: 1.1em;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+#player-name:focus, #join-room-code:focus {
+    border-color: #f06d8c;
+    box-shadow: 0 0 10px rgba(240, 109, 140, 0.5);
+    outline: none;
+}
+
+.button-group button {
+    padding: 12px 25px;
+    margin: 8px;
+    cursor: pointer;
+    border: 3px solid #007bff; /* Warna biru */
+    border-radius: 15px;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: transform 0.1s, background-color 0.3s;
+    box-shadow: 0 4px 0 #0056b3; /* Efek 3D */
+}
+
+.button-group button:active {
+    transform: translateY(4px); /* Efek tombol tertekan */
+    box-shadow: 0 0 0 #0056b3;
+}
+
+#create-room-btn {
+    background-color: #4CAF50; /* Hijau */
+    border-color: #388e3c;
+    box-shadow: 0 4px 0 #388e3c;
+}
+
+#create-room-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #388e3c;
+}
+
+
+.error-message {
+    color: #d9534f;
+    font-weight: bold;
+    background-color: #ffe0e0;
+    padding: 8px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* --- AREA GAME --- */
+.game-header {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #ffe066; /* Warna Header Ceria */
+    border-radius: 15px;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #333;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.game-header .header-item {
+    padding: 0 10px;
+}
+
+.game-content {
+    display: flex;
+    gap: 25px;
+}
+
+.canvas-container {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+}
+
+#drawing-canvas {
+    border: 5px solid #f06d8c; /* Border Kanvas Pink */
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- KONTROL GAMBAR --- */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    background-color: #fff;
+    border-radius: 15px;
+}
+
+.controls label {
+    font-weight: 600;
+    color: #f06d8c;
+}
+
+#color-picker {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 0;
+    border: 3px solid #333;
+    cursor: pointer;
+}
+
+#brush-size {
+    width: 120px;
+    /* CSS custom untuk range input agar terlihat lebih lucu */
+}
+
+#size-label {
+    background-color: #ffcc00;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #333;
+}
+
+#clear-canvas-btn {
+    background-color: #d9534f;
+    border: 3px solid #c9302c;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 3px 0 #c9302c;
+    transition: transform 0.1s;
+}
+
+#clear-canvas-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* --- SIDEBAR (Pemain & Chat) --- */
+.sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.player-list-box, .chat-box {
+    border: 3px solid #4CAF50;
+    border-radius: 15px;
+    padding: 15px;
+    background-color: #f9fff3; /* Background lembut */
+}
+
+#player-list {
+    list-style: none;
+    padding: 0;
+}
+
+#player-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #4CAF5050;
+    display: flex;
+    justify-content: space-between;
+}
+
+.is-drawer {
+    font-weight: bold;
+    color: #f06d8c; /* Pink untuk drawer */
+    background-color: #ffe06650;
+    padding: 3px;
+    border-radius: 5px;
+}
+
+/* --- CHAT --- */
+.messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    max-height: 250px;
+}
+
+.message-item {
+    margin-bottom: 7px;
+    line-height: 1.3;
+}
+
+.message-item .user {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.system-message {
+    color: #888;
+    font-style: italic;
+    font-size: 0.9em;
+    text-align: center;
+    border-top: 1px dotted #ccc;
+    padding-top: 5px;
+}
+
+.correct-guess {
+    color: #4CAF50; /* Hijau untuk tebakan benar */
+    font-weight: 700;
+    font-size: 1.05em;
+    background-color: #d4edda;
+    border-radius: 5px;
+}
+
+.chat-input-form {
+    display: flex;
+}
+
+#chat-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 2px solid #ff9900;
+    border-radius: 10px 0 0 10px;
+    font-family: Arial, sans-serif;
+}
+
+.chat-input-form button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 3px 0 #0056b3;
+}
+
+.chat-input-form button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}

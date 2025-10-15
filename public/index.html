@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDraw - Game Tebak Gambar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="room-selection" class="container">
+        <h2>Selamat Datang di SmartDraw!</h2>
+        <div class="form-group">
+            <label for="player-name">Nama Pemain:</label>
+            <input type="text" id="player-name" maxlength="15" required value="Pemain">
+        </div>
+        <div class="button-group">
+            <button id="create-room-btn">Buat Room Baru</button>
+            <hr>
+            <input type="text" id="join-room-code" placeholder="Kode Room (5 Huruf)" maxlength="5" style="text-transform: uppercase;">
+            <button id="join-room-btn">Gabung Room</button>
+        </div>
+        <p id="room-error" class="error-message"></p>
+    </div>
+
+    <div id="game-area" class="container" style="display: none;">
+        <h3 id="room-info">Room: <span id="display-room-code"></span></h3>
+
+        <div class="game-header">
+            <div id="timer-display" class="header-item">Waktu: 60s</div>
+            <div id="word-display" class="header-item">Kata: Tunggu...</div>
+            <div id="drawer-info" class="header-item">Giliran:</div>
+        </div>
+
+        <div class="game-content">
+            <div class="canvas-container">
+                <canvas id="drawing-canvas" width="600" height="400"></canvas>
+                <div id="drawing-controls" class="controls">
+                    <label>Warna:</label>
+                    <input type="color" id="color-picker" value="#000000">
+                    <label>Ukuran Kuas:</label>
+                    <input type="range" id="brush-size" min="2" max="20" value="5">
+                    <label id="size-label">5</label>
+                    <button id="clear-canvas-btn">Hapus</button>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="player-list-box">
+                    <h4>Pemain & Skor</h4>
+                    <ul id="player-list"></ul>
+                </div>
+
+                <div class="chat-box">
+                    <h4>Chat / Tebak</h4>
+                    <div id="messages" class="messages">
+                        </div>
+                    <form id="chat-form" class="chat-input-form">
+                        <input type="text" id="chat-input" placeholder="Ketik tebakan atau pesan..." autocomplete="off" required>
+                        <button type="submit">Kirim</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
